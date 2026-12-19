@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Parcel Wars | twinc1ty</title>
+<meta name="description" content="Parcel Wars is a 2 v 2 arena game for Android and Windows. Armed shopping trolleys fight over one parcel.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800;900&family=IBM+Plex+Mono:wght@400;500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --paper: #fafaf7;
+    --ink: #0b0a0e;
+    --ink-dim: #34313c;
+    --muted: #8a84a0;
+    --violet: #5b21e0;
+    --footer-h: 3rem;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--paper);
+    color: var(--ink-dim);
+    font-family: Manrope, sans-serif;
+    line-height: 1.5;
+  }
+  ::selection { background: rgba(91, 33, 224, .22); color: var(--ink); }
+  a { color: inherit; }
+
+  .brand {
+    position: fixed; top: 1.5rem; left: 1.5rem; z-index: 10;
+    display: inline-flex; align-items: stretch; text-decoration: none;
+    font-family: Archivo, sans-serif; font-weight: 800; font-size: .8rem; letter-spacing: .02em;
+  }
+  .brand span { display: inline-flex; align-items: center; }
+  .brand .box {
+    width: 2.7rem; height: 2.7rem; justify-content: flex-end; padding-right: .2rem;
+    background: var(--violet); color: var(--paper); transition: background-color .2s ease;
+  }
+  .brand .rest { color: var(--violet); transition: color .2s ease; }
+  .brand:hover .box { background: var(--ink); }
+  .brand:hover .rest { color: var(--ink); }
+
+  main {
+    position: relative; overflow: hidden;
+    min-height: calc(100vh - var(--footer-h));
+    display: flex; align-items: center;
+    padding: 6rem 1.5rem 4rem;
+  }
+  .bg-type {
+    position: absolute; inset: 0; z-index: 0;
+    display: flex; align-items: center; justify-content: center;
+    font-family: Archivo, sans-serif; font-weight: 900; text-transform: uppercase;
+    font-size: clamp(6rem, 24vw, 22rem); letter-spacing: -.02em; white-space: nowrap;
+    color: transparent; -webkit-text-stroke: 1.5px rgba(11, 10, 14, .05);
+    pointer-events: none; user-select: none;
+  }
+  .wrap { position: relative; z-index: 1; width: 100%; max-width: 78rem; margin: 0 auto; }
+
+  h1 {
+    margin: 0 0 1.75rem;
+    font-family: Archivo, sans-serif; font-weight: 900; text-transform: uppercase;
+    font-size: clamp(3.25rem, 9vw, 7.5rem); line-height: .92; letter-spacing: -.02em;
+  }
+  h1 span { display: block; }
+  h1 .ink { color: var(--ink); }
+  h1 .violet { color: var(--violet); }
+
+  .sub { max-width: 32rem; margin: 0 0 2rem; font-size: clamp(1.05rem, 1.6vw, 1.25rem); line-height: 1.55; }
+
+  .mono { font-family: "IBM Plex Mono", monospace; font-size: .7rem; letter-spacing: .06em; text-transform: uppercase; }
+
+  .download {
+    display: inline-flex; align-items: center; gap: .9rem;
+    padding: 1rem 1.5rem;
+    background: var(--violet); color: var(--paper);
+    border: 2px solid var(--ink); text-decoration: none;
+    font-family: Archivo, sans-serif; font-weight: 800; font-size: 1.1rem; letter-spacing: .02em; text-transform: uppercase;
+    transition: background-color .2s ease;
+  }
+  .download:hover, .download:focus-visible { background: var(--ink); }
+  .download.alt { background: #fff; color: var(--ink); }
+  .download.alt:hover, .download.alt:focus-visible { background: var(--ink); color: var(--paper); }
+  .buttons { display: flex; flex-wrap: wrap; gap: .9rem; }
+  .download svg { width: 1.1rem; height: 1.1rem; }
+  .meta { margin: .9rem 0 0; color: var(--muted); line-height: 1.9; }
+  .meta span { display: block; }
+
+  .cols {
+    display: grid; grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr)); gap: 0;
+    margin-top: 3.5rem; border: 2px solid var(--ink); background: #fff; max-width: 60rem;
+  }
+  .cols section { padding: 1.25rem 1.4rem 1.4rem; border-right: 2px solid var(--ink); border-bottom: 2px solid var(--ink); margin: 0 -2px -2px 0; }
+  .cols h2 { margin: 0 0 .6rem; color: var(--violet); font-weight: 500; }
+  .cols p, .cols li { font-size: .95rem; color: var(--ink-dim); }
+  .cols p { margin: 0; }
+  .cols p + p { margin-top: .6rem; }
+  .cols b { color: var(--ink); font-weight: 600; }
+  .cols ol { margin: 0; padding-left: 1.1rem; }
+  .cols li + li { margin-top: .3rem; }
+
+  footer {
+    position: fixed; bottom: 0; left: 0; right: 0; z-index: 10;
+    height: var(--footer-h);
+    border-top: 2px solid var(--ink); background: var(--paper);
+  }
+  footer div {
+    max-width: 72rem; height: 100%; margin: 0 auto; padding: 0 1.5rem;
+    display: flex; align-items: center; justify-content: space-between; gap: 1rem;
+    font-size: 11px; letter-spacing: .1em;
+  }
+  footer p { margin: 0; color: var(--muted); white-space: nowrap; }
+  footer a { color: var(--ink); text-decoration: none; transition: color .2s ease; }
+  footer a:hover { color: var(--violet); }
+  footer nav { display: flex; gap: 1.25rem; }
+
+  @media (max-width: 640px) {
+    main { padding-top: 5.5rem; padding-bottom: 5rem; align-items: flex-start; }
+    .download { flex: 1 1 100%; justify-content: center; }
+    .cols { margin-top: 2.5rem; }
+  }
+</style>
+</head>
+<body>
+
+<a class="brand" href="https://twinc1ty.tech/"><span class="box">twin</span><span class="rest">c1ty</span></a>
+
+<main>
+  <div class="bg-type" aria-hidden="true">Parcel</div>
+  <div class="wrap">
+    <h1><span class="ink">Parcel</span><span class="violet">Wars</span></h1>
+
+    <p class="sub">Shopping trolleys with guns bolted on, fighting over one parcel. Two against two. Grab it, get it home, and wreck whoever is carrying it.</p>
+
+    <div class="buttons">
+      <a class="download" id="android" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>
+        Android
+      </a>
+      <a class="download" id="windows" href="#" download>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="square" aria-hidden="true"><path d="M12 3v13M6 11l6 6 6-6M4 21h16"/></svg>
+        Windows
+      </a>
+    </div>
+    <p class="mono meta"><span id="meta-android"></span><span id="meta-windows"></span></p>
+
+    <div class="cols">
+      <section>
+        <h2 class="mono">What you get</h2>
+        <p>Fourteen arenas, twelve weapons, five carts. Walls, floors, trees and fences all break. Play against bots, or with friends on the same Wi-Fi.</p>
+      </section>
+      <section>
+        <h2 class="mono">How to install</h2>
+        <p><b>Android:</b> open the downloaded file, allow the install when Android asks, then tap Install.</p>
+        <p><b>Windows:</b> unzip it and run ParcelWars.exe. If SmartScreen steps in, pick More info, then Run anyway.</p>
+      </section>
+      <section>
+        <h2 class="mono">Good to know</h2>
+        <p>It is an early build, so expect rough edges. It is free, has no ads and no accounts, and your progress stays on your device.</p>
+      </section>
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="mono">
+    <p>twinc1ty &copy; <span id="year">2026</span></p>
+    <nav>
+      <a href="https://twinc1ty.tech/blog">Blog</a>
+      <a href="https://github.com/twinc1ty" target="_blank" rel="noopener noreferrer">GitHub</a>
+    </nav>
+  </div>
+</footer>
+
+<script>
+  // Change these when you publish a new build.
+  var VERSION = "0.51";
+  var ANDROID = { url: "parcel-wars-0.51.apk", size: "35 MB", needs: "Android 7 or newer" };
+  var WINDOWS = { url: "parcel-wars-0.51-windows.zip", size: "43 MB", needs: "Windows 10 or 11" };
+
+  var a = document.getElementById("android");
+  var w = document.getElementById("windows");
+  a.href = ANDROID.url;
+  w.href = WINDOWS.url;
+  document.getElementById("meta-android").textContent = "Android: v" + VERSION + " / " + ANDROID.size + " / " + ANDROID.needs;
+  document.getElementById("meta-windows").textContent = "Windows: v" + VERSION + " / " + WINDOWS.size + " / " + WINDOWS.needs;
+  document.getElementById("year").textContent = new Date().getFullYear();
+
+  // The button for the other platform goes white.
+  var ua = navigator.userAgent;
+  if (/Android/i.test(ua)) w.classList.add("alt");
+  else if (/Windows/i.test(ua)) a.classList.add("alt");
+</script>
+</body>
+</html>
